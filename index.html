@@ -27,8 +27,9 @@ Start screen title: 3 quick questions. Spin to win a sticker!
 Start screen note: No tech background needed.
 Join heading: Enjoyed that? Help us make the next one.
 Join message: The Women in Tech committee runs events, workshops and games like this one. No experience needed, just curiosity.
-Sign-up link:
-Instagram: @wit.vu
+Sign-up link: https://docs.google.com/forms/d/e/1FAIpQLSfZ2EPoPOdUT1N7WLmW7gkFKvzaQK9Yg1F3k9FPhqHIFSYUdA/viewform
+Instagram: https://www.instagram.com/wit.vu/
+LinkedIn: https://www.linkedin.com/company/women-in-tech-vu/posts/
 Game link: https://themoenika.github.io/women-in-tech-trivia/
 
 === ROUND ===
@@ -684,6 +685,9 @@ body{background:var(--soft);color:var(--ink);font-family:var(--rounded);
 .qr svg{width:100%;height:auto;display:block}
 .small{font-size:clamp(.9rem,3.6cqi,1.1rem);color:#615d68;word-break:break-word}
 .row{display:flex;gap:3cqi;flex-wrap:wrap;justify-content:center}
+.social-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5em 1em;border:2px solid var(--border);border-radius:999px;color:var(--mauve-dark);font-weight:700;text-decoration:none;font-size:clamp(.95rem,4cqi,1.2rem);background:#fff}
+.social-link:hover{background:var(--soft)}
+.social-link:focus-visible{outline:3px solid var(--mauve-dark);outline-offset:2px}
 
 /* ---------- wheel ---------- */
 .wheel-box{position:relative;width:84%;margin:1cqi auto 0;aspect-ratio:1}
@@ -952,16 +956,22 @@ function showWheel(){
 
 /* ---------------- join the committee ---------------- */
 function showJoin(){
-  var link=setting("sign-up link",""), ig=setting("instagram","");
+  var link=setting("sign-up link",""), ig=setting("instagram",""), li=setting("linkedin","");
+  function social(url,label){return /^https:\/\//i.test(url)?'<a class="social-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':'';}
+  if(ig.charAt(0)==="@") ig="https://www.instagram.com/"+ig.slice(1)+"/";
   var body='<p class="big">'+esc(setting("join heading","Enjoyed that? Help us make the next one."))+'</p>'+
     '<p class="sub">'+esc(setting("join message",""))+'</p>'+
-    (link?'<div class="qr">'+qrSVG(link)+'</div><div class="small">Scan to sign up: '+esc(link)+'</div>':'<p class="sub"><b>Ask anyone at the table how to join!</b></p>')+
-    (ig?'<p class="small" style="margin-top:2cqi">Follow us: <b>'+esc(ig)+'</b></p>':'')+
-    '<div id="intr"><button class="btn ghost" id="int">🙋 I\'m interested in joining</button></div>'+
+    (link?'<p class="small">Tap below to open the membership form.</p>':'<p class="sub"><b>Ask anyone at the table how to join!</b></p>')+
+    
+    '<div id="intr"><button class="btn ghost" id="int">🙋‍♀️ I\'m interested in joining</button></div>'+
+    (ig||li?'<p class="small" style="margin:4cqi 0 1cqi"><b>Follow us on social media</b></p><div class="row">'+social(ig,'Instagram')+social(li,'LinkedIn')+'</div>':'')+
     '<button class="btn" id="next" data-focus>Next player →</button>';
   show(cardHTML(body,"Join us"),"","join");
   document.getElementById("int").onclick=function(){bump(function(s){s.interested++;});
-    document.getElementById("intr").innerHTML='<p class="sub" style="margin-top:3cqi"><b>Yay!</b> Say hi to someone at the table so we can add you to the list.</p>';};
+    if(/^https:\/\//i.test(link)){
+      window.open(link,"_blank","noopener,noreferrer");
+      document.getElementById("intr").innerHTML='<p class="sub" style="margin-top:3cqi"><b>Yay!</b> Complete the membership form to join us.</p>'+social(link,"Open membership form");
+    }else{document.getElementById("intr").innerHTML='<p class="sub" style="margin-top:3cqi"><b>Yay!</b> Follow us below to stay connected, or ask someone at the table how to join.</p>';}};
   document.getElementById("next").onclick=showStart;
 }
 
